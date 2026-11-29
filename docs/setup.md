@@ -87,15 +87,16 @@ This powers the chat agent (`gemini-2.5-flash`), text extraction, and embeddings
 **`apps/web/.env.local`**
 
 ```bash
-NEXT_PUBLIC_CONVEX_URL=https://<your-deployment>.convex.cloud
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
-CLERK_SECRET_KEY=sk_test_...
+NEXT_PUBLIC_CONVEX_URL=
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
+NEXT_PUBLIC_APP_URL=
 ```
 
 **`apps/widget/.env.local`**
 
 ```bash
-NEXT_PUBLIC_CONVEX_URL=https://<your-deployment>.convex.cloud
+NEXT_PUBLIC_CONVEX_URL=
 ```
 
 **Convex dashboard** (backend): `CLERK_JWT_ISSUER_DOMAIN`, `CLERK_SECRET_KEY`, `CLERK_WEBHOOK_SECRET`, `GOOGLE_GENERATIVE_AI_API_KEY`, and (for voice) `AWS_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`.
@@ -119,7 +120,7 @@ See [voice.md](voice.md) for the full flow and security model.
 For source‑map upload on build, create `apps/web/.env.sentry-build-plugin`:
 
 ```bash
-SENTRY_AUTH_TOKEN=...
+SENTRY_AUTH_TOKEN=
 ```
 
 The Sentry org/project are configured in `apps/web/next.config.ts`.

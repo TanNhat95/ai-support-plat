@@ -1,8 +1,18 @@
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+
 import { withSentryConfig } from "@sentry/nextjs"
 import type { NextConfig } from "next"
 
+const monorepoRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..")
+
 const nextConfig: NextConfig = {
   transpilePackages: ["@workspace/ui"],
+  outputFileTracingRoot: monorepoRoot,
+  // Monorepo: pin Turbopack filesystem root so `next build` resolves workspace packages
+  turbopack: {
+    root: monorepoRoot,
+  },
   devIndicators: false,
   async redirects() {
     return [

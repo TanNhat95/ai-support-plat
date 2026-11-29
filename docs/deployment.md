@@ -105,12 +105,14 @@ Note the production Convex URL (`https://<name>.convex.cloud`) and the Convex **
 
 On Vercel (or any Next.js host), set **Root Directory** to `apps/web` and configure:
 
-| Variable                            | Value                        |
-| ----------------------------------- | ---------------------------- |
-| `NEXT_PUBLIC_CONVEX_URL`            | Production Convex URL        |
-| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Production `pk_live_…`       |
-| `CLERK_SECRET_KEY`                  | Production `sk_live_…`       |
-| `SENTRY_AUTH_TOKEN`                 | _(optional)_ for source maps |
+| Variable                            | Value                                 |
+| ----------------------------------- | ------------------------------------- |
+| `NEXT_PUBLIC_CONVEX_URL`            | Production Convex deployment URL      |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk production publishable key      |
+| `CLERK_SECRET_KEY`                  | Clerk production secret key           |
+| `NEXT_PUBLIC_APP_URL`               | Production web app URL                |
+| `SENTRY_AUTH_TOKEN`                 | _(optional)_ for source maps          |
+| `NEXT_PUBLIC_SENTRY_DSN`            | _(optional)_ Sentry DSN               |
 
 The app auto‑detects `CI` for Sentry source‑map upload.
 
@@ -134,13 +136,13 @@ The embed loader is a static IIFE bundle. Build it with the widget's public URL:
 
 ```bash
 cd apps/embed
-VITE_WIDGET_URL=https://widget.yourdomain.com pnpm build
+VITE_WIDGET_URL=<widget-origin> pnpm build
 # → apps/embed/dist/widget.iife.js
 ```
 
 Host that file where customers will reference it — commonly copied into `apps/widget/public/widget.js` so it's served from the widget origin at `/widget.js`.
 
-> **Important — remove `localhost`:** the shipped defaults reference `http://localhost:3001`. Before release, update:
+> **Important:** set the widget public origin before release (no localhost). Update:
 >
 > - `EMBED_CONFIG.WIDGET_URL` (via `VITE_WIDGET_URL` at build time), and
 > - the `HTML_SCRIPT` / `REACT_SCRIPT` / `NEXTJS_SCRIPT` / `JAVASCRIPT_SCRIPT` constants in `apps/web/modules/integrations/constants/index.ts` (the copy‑paste snippets shown to customers).
